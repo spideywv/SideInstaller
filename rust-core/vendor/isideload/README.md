@@ -461,10 +461,10 @@ change of client info, with the anisette state kept from 10.12.6, gave -22410;
 after "Reset Anisette State" the same account signed in.
 None of them tried Catalina with a real account, and neither did this crate.
 
-- `CURRENT_MAC_CLIENT_INFO` is
-  `<MacBookPro18,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>`
-  with `AuthKit/1 (Macintosh; OS X 26.6) (com.apple.akd/1.0)`: 1.6.1's Mac
-  (SideStore's default) and user agent, with the `Mac OS X` spelling.
+- `CURRENT_MAC_CLIENT_INFO` is now
+  `<MacBookPro18,3> <Mac OS X;27.2.1;26B131> <com.apple.AuthKit/1 (com.apple.akd/1.0)>`
+  with `AuthKit/1 (Macintosh; OS X 27.2.1) (com.apple.akd/1.0)`: a current Mac
+  using the `Mac OS X` spelling, which Apple's edge accepts.
 - `Slots::fits`: a full sign-in reporting a current Mac takes only an identity
   `provisioned_as` that exact client, no longer any current Mac, so identities
   made as macOS 26.6 spelled `macOS` (1.6.1 to 2.1.0) or as Catalina (2.1.1)

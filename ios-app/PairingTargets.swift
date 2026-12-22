@@ -828,15 +828,13 @@ enum SideStoreAnisetteHandoff {
     /// picked isn't on it.
     static let server = "https://new.ani.sidestore.io"
     /// The Mac SideInstaller reports through the macOS-ADI servers (isideload's
-    /// `CURRENT_MAC_CLIENT_INFO`): SideStore's default (AnisetteKit's
-    /// `defaultClientInfo`, `<MacBookPro18,3> <macOS;26.6;25F84>`) with its
-    /// system spelled `Mac OS X`. Since 2026-11-20 Apple's edge answers a
-    /// client that says `macOS` with HTTP 503, so SideStore's default no
-    /// longer signs in (SideStore #1745), and its users get past that by
-    /// changing the spelling. The user agent is AnisetteKit's
-    /// `defaultUserAgent`.
-    static let clientInfo = "<MacBookPro18,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
-    static let userAgent = "AuthKit/1 (Macintosh; OS X 26.6) (com.apple.akd/1.0)"
+    /// `CURRENT_MAC_CLIENT_INFO`): the current Mac identity SideInstaller
+    /// reports, with its system spelled `Mac OS X`. Since 2026-11-20 Apple's
+    /// edge answers a client that says `macOS` with HTTP 503, so SideStore's
+    /// default no longer signs in (SideStore #1745), and its users get past
+    /// that by changing the spelling.
+    static let clientInfo = "<MacBookPro18,3> <Mac OS X;27.2.1;26B131> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
+    static let userAgent = "AuthKit/1 (Macintosh; OS X 27.2.1) (com.apple.akd/1.0)"
 
     /// Sets SideStore's settings (`prefs`, its preferences plist) to sign in
     /// that way, and returns what changed, for the log. A macOS-ADI server or
@@ -865,7 +863,7 @@ enum SideStoreAnisetteHandoff {
         if !keepsClientInfo(prefs["customAnisetteClientInfo"] as? String ?? "") {
             prefs["customAnisetteClientInfo"] = clientInfo
             prefs["customAnisetteUserAgent"] = userAgent
-            changes.append("client info macOS 26.6, spelled “Mac OS X”")
+            changes.append("client info macOS 27.2.1, spelled “Mac OS X”")
         }
         return changes
     }

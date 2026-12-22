@@ -118,7 +118,7 @@ struct AnisetteServerTests {
     @Test("SideStore is given a Mac that says “Mac OS X” unless it has a working one")
     func sideStoreClientInfo() {
         let handoff = SideStoreAnisetteHandoff.self
-        #expect(handoff.clientInfo.contains("<Mac OS X;26.6;"))
+        #expect(handoff.clientInfo.contains("<Mac OS X;27.2.1;26B131>"))
         #expect(!handoff.clientInfo.contains("<macOS;"))
         let replaced = [
             nil,  // none saved: SideStore's default says “macOS”, which gets 503s
@@ -137,7 +137,7 @@ struct AnisetteServerTests {
             #expect(prefs["customAnisetteUserAgent"] as? String == handoff.userAgent)
         }
         // The SideStore users' own fix, and a High Sierra Mac, stay as they are.
-        for kept in ["<MacBookPro13,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>",
+        for kept in ["<MacBookPro13,3> <Mac OS X;27.2.1;26B131> <com.apple.AuthKit/1 (com.apple.akd/1.0)>",
                      "<MacBookPro14,1> <Mac OS X;10.13.6;17G66> <com.apple.AuthKit/1 (com.apple.akd/1.0)>",
                      handoff.clientInfo] {
             var prefs: [String: Any] = ["useOnDeviceAnisette": false, "disableAnisetteRotation": true,

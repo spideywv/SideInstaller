@@ -2,7 +2,7 @@
 
 All notable changes to SideInstaller are documented here.
 
-## Unreleased
+## 2.7.0
 
 Many of these come from [wozofa-ship-it](https://github.com/wozofa-ship-it)'s fork (#174).
 
@@ -68,6 +68,9 @@ Many of these come from [wozofa-ship-it](https://github.com/wozofa-ship-it)'s fo
   mismatch" before it checks the password. SideInstaller showed it raw, as if the Apple ID were
   wrong. It now says the Apple ID isn't the problem and what to try, and another server's answer
   about the account is shown over it (#223).
+- **Anisette sign-in reports a newer Mac.** To address Apple's -29004 environment-mismatch
+  rejection across servers, SideInstaller now reports macOS 27.2.1 instead of 26.6, a client
+  profile reported to succeed in real-account sign-ins.
 - **Re-signing SideInstaller with your certificate could delete your IPAs** (2.6.0). If it was
   cancelled or stopped early, and another app had been installed since SideInstaller was opened, it
   deleted everything in SideInstaller's Documents: downloaded and imported IPAs and the developer

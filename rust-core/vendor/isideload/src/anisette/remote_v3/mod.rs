@@ -48,7 +48,7 @@ const AKD_USER_AGENT: &str = "akd/1.0 CFNetwork/808.1.4";
 
 /// What GrandSlam is told the client is on a server on Apple's macOS ADI
 /// library that names a Mac older than macOS 10.13: a current Mac, a
-/// MacBookPro18,3 on macOS 26.6, with the user agent SideStore sends for it.
+/// MacBookPro18,3 on macOS 27.2.1, with the user agent SideStore sends for it.
 ///
 /// The macOS-ADI servers (new.ani.sidestore.io, mac-ani.jkcoxson.com,
 /// ani.iloader.app, ani3.stikstore.app, and since about 2026-10-22
@@ -79,8 +79,8 @@ const AKD_USER_AGENT: &str = "akd/1.0 CFNetwork/808.1.4";
 /// this way (macOS 26.6, 27.2.1 or 27.3) they got the code on their devices
 /// and signed in (iLoader #1203, #1205, #1304; SideStore #1745).
 pub const CURRENT_MAC_CLIENT_INFO: &str =
-    "<MacBookPro18,3> <Mac OS X;26.6;25F84> <com.apple.AuthKit/1 (com.apple.akd/1.0)>";
-const CURRENT_MAC_USER_AGENT: &str = "AuthKit/1 (Macintosh; OS X 26.6) (com.apple.akd/1.0)";
+    "<MacBookPro18,3> <Mac OS X;27.2.1;26B131> <com.apple.AuthKit/1 (com.apple.akd/1.0)>";
+const CURRENT_MAC_USER_AGENT: &str = "AuthKit/1 (Macintosh; OS X 27.2.1) (com.apple.akd/1.0)";
 
 /// Device and OS of the stock client info of anisette-v3-server and of
 /// AltServer/omnisette. Servers hand these out whatever library they run, and
@@ -884,6 +884,14 @@ mod tests {
         let used = client_info_to_use(&info(SIERRA_MAC, "akd/1.0 CFNetwork/811.5.4 Darwin/16.7.0"));
         assert_eq!(used.client_info, CURRENT_MAC_CLIENT_INFO);
         assert_eq!(used.user_agent, CURRENT_MAC_USER_AGENT);
+        assert_eq!(
+            CURRENT_MAC_CLIENT_INFO,
+            "<MacBookPro18,3> <Mac OS X;27.2.1;26B131> <com.apple.AuthKit/1 (com.apple.akd/1.0)>"
+        );
+        assert_eq!(
+            CURRENT_MAC_USER_AGENT,
+            "AuthKit/1 (Macintosh; OS X 27.2.1) (com.apple.akd/1.0)"
+        );
         let older = "<MacBookPro11,1> <Mac OS X;10.9.5;13F1911> <com.apple.AuthKit/1 (com.apple.akd/1.0)>";
         assert_eq!(client_info_to_use(&info(older, "")).client_info, CURRENT_MAC_CLIENT_INFO);
         // Over that floor, under the OS name Apple's edge still lets through
@@ -913,7 +921,7 @@ mod tests {
     #[test]
     fn mac_versions_are_read_from_either_spelling() {
         assert_eq!(mac_version(SIERRA_MAC), Some((10, 12)));
-        assert_eq!(mac_version(CURRENT_MAC_CLIENT_INFO), Some((26, 6)));
+        assert_eq!(mac_version(CURRENT_MAC_CLIENT_INFO), Some((27, 2)));
         assert_eq!(mac_version(CATALINA_MAC), Some((10, 15)));
         assert_eq!(mac_version("<Mac15,7> <macOS;27.0;26A5378j> <x>"), Some((27, 0)));
         assert_eq!(mac_version("<iMac21,1> <macOS;15;24A335> <x>"), Some((15, 0)));
